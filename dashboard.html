@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobSphere AI - Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+        <span class="brand-text">JobSphere <span class="badge">AI</span></span>
+      </div>
+      
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="tracker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+          Job Tracker
+        </button>
+        <button class="nav-item" data-tab="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          My Profile
+        </button>
+        <button class="nav-item" data-tab="analysis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          AI Insights
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="credit" id="sidebar-provider-label">AI Provider: Not set</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="top-header">
+        <h2 id="view-title">Job Tracker</h2>
+        <div id="api-status-indicator" class="api-status badge-inactive">Gemini: Not Configured</div>
+      </header>
+
+      <!-- View 1: Job Tracker -->
+      <section id="tab-tracker" class="tab-content active">
+        <div class="summary-cards">
+          <div class="summary-card">
+            <span class="card-label">Total Applied</span>
+            <span class="card-value" id="stats-total">0</span>
+          </div>
+          <div class="summary-card text-info">
+            <span class="card-label">Interviewing</span>
+            <span class="card-value" id="stats-interviews">0</span>
+          </div>
+          <div class="summary-card text-success">
+            <span class="card-label">Offers</span>
+            <span class="card-value" id="stats-offers">0</span>
+          </div>
+          <div class="summary-card text-danger">
+            <span class="card-label">Rejections</span>
+            <span class="card-value" id="stats-rejections">0</span>
+          </div>
+        </div>
+
+        <div class="kanban-board">
+          <!-- Column 0: Interested / Watching -->
+          <div class="kanban-column" id="col-interested">
+            <div class="column-header">
+              <h3>Interested</h3>
+              <span class="count-badge" id="count-interested">0</span>
+            </div>
+            <div class="column-cards" id="cards-interested"></div>
+          </div>
+
+          <!-- Column 1: Applied -->
+          <div class="kanban-column" id="col-applied">
+            <div class="column-header">
+              <h3>Applied</h3>
+              <span class="count-badge" id="count-applied">0</span>
+            </div>
+            <div class="column-cards" id="cards-applied"></div>
+          </div>
+
+          <!-- Column 2: Interviewing (Got a Call) -->
+          <div class="kanban-column" id="col-call">
+            <div class="column-header">
+              <h3>Got a Call / Interviewing</h3>
+              <span class="count-badge" id="count-call">0</span>
+            </div>
+            <div class="column-cards" id="cards-call"></div>
+          </div>
+
+          <!-- Column 3: Offers -->
+          <div class="kanban-column" id="col-offers">
+            <div class="column-header">
+              <h3>Offers</h3>
+              <span class="count-badge" id="count-offers">0</span>
+            </div>
+            <div class="column-cards" id="cards-offers"></div>
+          </div>
+
+          <!-- Column 4: Rejected -->
+          <div class="kanban-column" id="col-rejected">
+            <div class="column-header">
+              <h3>Rejected</h3>
+              <span class="count-badge" id="count-rejected">0</span>
+            </div>
+            <div class="column-cards" id="cards-rejected"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Profile -->
+      <section id="tab-profile" class="tab-content">
+        <div class="card shadow-panel">
+          <h3>Your Professional Profile</h3>
+          <p class="description-text">Enter your resume text, work experience, and current skillset. The AI model will use this information to compare with job requirements and identify your skill gaps.</p>
+          
+          <div class="form-group">
+            <label for="profile-skills">Core Skills (Comma Separated)</label>
+            <input type="text" id="profile-skills" placeholder="e.g. JavaScript, React, Node.js, Python, Project Management, SQL">
+          </div>
+
+          <div class="form-group">
+            <label for="profile-resume">Full Resume / Work Experience & Projects</label>
+            <textarea id="profile-resume" placeholder="Paste your resume content or a summary of your experience here..." rows="12"></textarea>
+          </div>
+
+          <button id="btn-save-profile" class="btn-primary">Save Profile</button>
+          <span id="profile-status" class="toast-message"></span>
+        </div>
+      </section>
+
+      <!-- View 3: AI Analysis -->
+      <section id="tab-analysis" class="tab-content">
+        <div class="analysis-grid">
+          <!-- Sidebar for selecting a job -->
+          <div class="card shadow-panel job-selector-panel">
+            <h3>Select Job to Analyze</h3>
+            <div class="job-list-select" id="analysis-job-list">
+              <!-- Dynamically populated -->
+              <p class="info-text">No jobs tracked yet.</p>
+            </div>
+          </div>
+
+          <!-- Main analysis results -->
+          <div class="card shadow-panel job-analysis-panel">
+            <div id="no-analysis-placeholder" class="placeholder-centered">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              <h4>Select a job from the list to analyze your fit.</h4>
+            </div>
+
+            <div id="analysis-results-container" class="hidden">
+              <div class="analysis-header">
+                <div>
+                  <h3 id="analysis-job-title">Software Engineer</h3>
+                  <p id="analysis-job-company" class="subtitle">Google</p>
+                </div>
+                <div class="fit-score-wrapper">
+                  <div class="radial-progress" id="fit-score-chart">
+                    <span id="fit-score-value">0%</span>
+                  </div>
+                  <span class="fit-label">Job Fit Match</span>
+                </div>
+              </div>
+
+              <div class="analysis-section">
+                <h4>AI Summary</h4>
+                <p id="analysis-summary" class="summary-text"></p>
+              </div>
+
+              <div class="skills-comparison">
+                <div class="skills-column match">
+                  <h4>Matched Skills</h4>
+                  <div class="skills-list" id="matched-skills-list"></div>
+                </div>
+                <div class="skills-column miss">
+                  <h4>Missing Skills / Gaps</h4>
+                  <div class="skills-list" id="missing-skills-list"></div>
+                </div>
+              </div>
+
+              <div class="analysis-section">
+                <h4>Personalized Upskill Plan</h4>
+                <div id="upskill-plan-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills Demand Analytics (no AI needed) -->
+        <div class="card shadow-panel">
+          <div class="insights-header">
+            <div>
+              <h3>Skills Demand Analytics</h3>
+              <p class="description-text" style="margin-bottom:0">Skills extracted from your saved job descriptions. Green = already in your profile. Call % = how often jobs mentioning this skill led to a callback.</p>
+            </div>
+            <div class="analytics-filters" id="analytics-filter-group">
+              <button class="filter-btn active" data-filter="all">All Jobs</button>
+              <button class="filter-btn" data-filter="Got a Call">Got a Call</button>
+              <button class="filter-btn" data-filter="Applied">Applied</button>
+              <button class="filter-btn" data-filter="Rejected">Rejected</button>
+            </div>
+          </div>
+          <div id="skill-analytics-content">
+            <p class="info-text" style="padding: 16px 0">Save job postings to see skill demand analytics here.</p>
+          </div>
+        </div>
+
+        <!-- Global Analytics -->
+        <div class="card shadow-panel global-insights-panel">
+          <div class="insights-header">
+            <h3>Aggregate Pipeline Insights</h3>
+            <button id="btn-generate-global" class="btn-secondary">Generate Master Upskilling Plan</button>
+          </div>
+          <div id="global-insights-content">
+            <p class="info-text">Run the analysis to discover common skill gaps among all your applied positions.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 4: Settings -->
+      <section id="tab-settings" class="tab-content">
+        <div class="card shadow-panel">
+          <h3>Configuration & Keys</h3>
+          
+          <div class="form-group">
+            <label for="settings-provider">AI Provider</label>
+            <select id="settings-provider">
+              <option value="google">Google AI Studio (Gemini)</option>
+              <option value="openai">OpenAI (GPT)</option>
+              <option value="anthropic">Anthropic (Claude)</option>
+              <option value="ollama">Ollama (Local LLM)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="settings-api-key-group">
+            <label for="settings-api-key">API Key</label>
+            <input type="password" id="settings-api-key" placeholder="Enter API Key">
+            <span class="help-text" id="api-key-help">Your API key is stored locally in your browser.</span>
+          </div>
+
+          <div class="form-group" id="settings-endpoint-group" style="display: none;">
+            <label for="settings-endpoint">Endpoint / Base URL</label>
+            <input type="text" id="settings-endpoint" placeholder="Custom URL (Optional)">
+            <span class="help-text" id="endpoint-help">Specify custom endpoint URL if required.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="settings-model">Model version</label>
+            <select id="settings-model">
+              <!-- Dynamically populated by JS -->
+            </select>
+            <input type="text" id="settings-model-custom" class="hidden" style="margin-top: 8px;" placeholder="Or type a custom model name (e.g. llama3:8b)">
+          </div>
+
+          <button id="btn-save-settings" class="btn-primary">Save Settings</button>
+          <span id="settings-status" class="toast-message"></span>
+        </div>
+
+        <div class="card shadow-panel danger-zone">
+          <h3 class="text-danger">Danger Zone</h3>
+          <p class="description-text">Delete all stored job tracking data and profiles. This cannot be undone.</p>
+          <button id="btn-clear-data" class="btn-danger">Reset All Data</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Job Detail Modal -->
+  <div class="modal-backdrop hidden" id="job-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Job Details</h3>
+        <button class="btn-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" id="modal-input-company">
+        </div>
+        <div class="form-group">
+          <label>Job Title</label>
+          <input type="text" id="modal-input-title">
+        </div>
+        <div class="form-group">
+          <label>URL</label>
+          <input type="text" id="modal-input-url">
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="modal-input-status">
+            <option value="Applied">Applied</option>
+            <option value="Got a Call">Got a Call / Interviewing</option>
+            <option value="Offered">Offered</option>
+            <option value="Rejected">Rejected (Resume Screen/Later)</option>
+            <option value="Interested">Just Interested</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Notes & Recruiter Feedback</label>
+          <textarea id="modal-input-notes" rows="3" placeholder="Recruiter feedback, outcome notes, what stage you reached..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Interview Transcript / Conversation Notes</label>
+          <textarea id="modal-input-transcript" rows="5" placeholder="Paste interview transcript, questions asked, your answers, topics covered... The AI will use this in global analysis."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Job Description</label>
+          <textarea id="modal-input-description" rows="6"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-btn-delete" class="btn-danger-outline">Delete Job</button>
+        <div class="modal-footer-right">
+          <button id="modal-btn-analyze" class="btn-secondary">Run AI Analysis</button>
+          <button id="modal-btn-save" class="btn-primary">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+<script src="ai-api.js"></script>
+<script src="dashboard.js"></script>
+</html>

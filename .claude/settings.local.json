@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check dashboard.js)",
+      "Bash(node --check popup.js)",
+      "Bash(node --check ai-api.js)",
+      "Bash(/usr/local/bin/node --check /Users/amey/Coding/JobMadeForYour/dashboard.js)",
+      "Bash(npx --yes acorn --ecma2022 --module /Users/amey/Coding/JobMadeForYour/dashboard.js)",
+      "Bash(ls /usr/local/bin/node* /opt/homebrew/bin/node* ~/.nvm/versions/node/*/bin/node 2>/dev/null | head -5)",
+      "Read(//Users/amey/.nvm/versions/**)",
+      "Read(//opt/homebrew/opt/**)",
+      "Read(//usr/**)"
+    ]
+  }
+}

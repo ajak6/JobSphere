@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo-area">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+      </svg>
+      <h1>JobSphere <span class="logo-badge">AI</span></h1>
+    </div>
+    <button id="btn-dashboard" class="btn-icon" title="Open Dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="9"></rect>
+        <rect x="14" y="3" width="7" height="5"></rect>
+        <rect x="14" y="12" width="7" height="9"></rect>
+        <rect x="3" y="16" width="7" height="5"></rect>
+      </svg>
+    </button>
+  </div>
+
+  <div class="container">
+    <div id="form-container" class="form-container">
+      <div class="input-group">
+        <label for="job-title">Job Title</label>
+        <input type="text" id="job-title" placeholder="e.g. Senior Software Engineer">
+        <span id="scrape-indicator" class="scrape-indicator"></span>
+      </div>
+
+      <div class="input-group">
+        <label for="company">Company</label>
+        <input type="text" id="company" placeholder="e.g. Google">
+      </div>
+
+      <div class="input-group">
+        <label for="status">Application Status</label>
+        <select id="status">
+          <option value="Applied" selected>Applied</option>
+          <option value="Got a Call">Got a Call / Interviewing</option>
+          <option value="Offered">Offered</option>
+          <option value="Rejected">Rejected</option>
+          <option value="Interested">Just Interested</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="description">Job Description</label>
+        <textarea id="description" placeholder="Paste or edit the job description here..."></textarea>
+      </div>
+
+      <input type="hidden" id="url">
+
+      <button id="btn-save" class="btn-primary">Save to Tracker</button>
+      <div id="status-message" class="status-message"></div>
+      
+      <div class="popup-footer">
+        <a href="#" id="link-dashboard">Open Dashboard &amp; Settings</a>
+      </div>
+    </div>
+  </div>
+</body>
+<script src="popup.js"></script>
+</html>
